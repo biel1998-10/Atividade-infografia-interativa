@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografia Multimídia | O Legado do Cacau na Bahia</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Playfair+Display:wght@700;900&display=swap');
+
+        :root {
+            --chocolate: #3d251e;
+            --leaf: #556b2f;
+            --gold: #c59d5f;
+            --cream: #f9f7f2;
+            --accent: #d2691e;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            background-color: var(--cream);
+            color: var(--chocolate);
+            line-height: 1.6;
+        }
+
+        header {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('imagens/capa.jpeg') no-repeat center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        header h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 7vw, 3.5rem); margin-bottom: 10px; }
+        .badge { background: var(--gold); padding: 5px 20px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; margin-bottom: 15px; text-transform: uppercase; }
+
+        .container { max-width: 1100px; margin: -60px auto 60px; padding: 0 20px; }
+
+        section {
+            background: var(--white);
+            margin-bottom: 40px;
+            padding: clamp(20px, 5vw, 50px);
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(100, 95, 95, 0.08);
+            border-top: 8px solid var(--gold);
+        }
+
+        h2 { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--leaf); margin-top: 0; }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+        @media (max-width: 850px) { .grid-2 { grid-template-columns: 1fr; } }
+
+        /* --- SEÇÃO DE COTAÇÃO SEPARADA --- */
+        .market-section {
+            background: var(--white);
+            text-align: center;
+            border-top: 8px solid var(--chocolate); /* Cor diferente para destacar */
+        }
+
+        .market-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .market-item {
+            background: var(--cream);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid #e0ddd5;
+            transition: 0.3s;
+        }
+
+        .market-item:hover { transform: translateY(-10px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+
+        .price-val {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--chocolate);
+            display: block;
+            margin: 10px 0;
+        }
+
+        .status-up { color: var(--leaf); font-weight: bold; font-size: 1rem; display: flex; align-items: center; justify-content: center; gap: 5px; }
+        .label-market { color: #888; font-size: 0.9rem; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- GRÁFICOS --- */
+        .charts-container { 
+            display: grid; 
+            grid-template-columns: 1.5fr 1fr; 
+            gap: 30px; 
+            margin-top: 20px;
+        }
+        @media (max-width: 768px) { .charts-container { grid-template-columns: 1fr; } }
+
+        /* Mídias e Outros */
+        .video-box { position: relative; padding-bottom: 56.25%; height: 0; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .video-box iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+        .audio-player { background: var(--chocolate); padding: 20px; border-radius: 15px; color: white; margin-top: 20px; }
+        .btn-interativo { background: var(--leaf); color: white; border: none; padding: 15px 30px; border-radius: 50px; cursor: pointer; font-family: 'Montserrat', sans-serif; font-weight: bold; transition: 0.3s; width: 100%; }
+        .btn-interativo:hover { background: var(--accent); }
+        #info-extra { display: none; margin-top: 15px; padding: 20px; background: #fdf2d0; border-radius: 10px; border-left: 5px solid var(--gold); }
+        footer { background: var(--chocolate); color: #d2b48c; padding: 60px 20px; text-align: center; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="badge">UFSB - Atividade Acadêmica</div>
+    <h1>O Ciclo do Cacau na Bahia</h1>
+    <p>Tecnologia, Sustentabilidade e Cultura Regional</p>
+</header>
+
+<div class="container">
+    <section class="grid-2" style="border-top: 8px solid var(--chocolate); align-items: center; display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+        <div>
+            <h2 style="margin-top: 0;">Quem Somos</h2>
+            <p>Somos discentes da <strong>Universidade Federal do Sul da Bahia (UFSB)</strong>, Campus Jorge Amado. Este projeto é a Atividade da disciplina de: <em>Produção e Desenvolvimento Multiplataforma I</em>.</p>
+            
+            <h3>Sobre a Página</h3>
+            <p>Esta infografia multimídia foi desenvolvida como uma ferramenta de comunicação digital que une dados e interatividade. A página foi estruturada para oferecer:</p>
+            <ul style="padding-left: 20px; margin-bottom: 20px;">
+                <li><strong>Visualização de Dados:</strong> Gráficos dinâmicos que mostram a liderança da Bahia na produção nacional.</li>
+                <li><strong>Monitoramento em Tempo Real:</strong> Um painel de cotações que simula o mercado físico de cacau.</li>
+                <li><strong>Convergência de Mídias:</strong> Integração de vídeo (YouTube) e áudio (sobre a Cabruca) para uma experiência completa.</li>
+            </ul>
+
+            <div style="background: #f9f7f2; padding: 15px; border-radius: 15px; border-left: 5px solid #c59d5f;">
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="margin-bottom: 8px;"> <strong>Gabriel Simões do Rosário</strong></li>
+                    <li> <strong>Matheus Sousa Silva Passos</strong></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div style="text-align: center;">
+            <img src="imagens/ufsb5.png" 
+                 alt="Logo UFSB" 
+                 style="max-width: 300px; height: auto; filter: drop-shadow(2px 4px 8px rgba(0,0,0,0.15));">
+
+    </section>
+
+    <section class="grid-2">
+        <div>
+            <h2>Sustentabilidade: A Cabruca</h2>
+            <p>O sistema <strong>Cabruca</strong> é um marco da conservação ambiental no Sul da Bahia. Ao plantar cacaueiros sob a sombra da Mata Atlântica, preservamos a fauna e os recursos hídricos da região.</p>
+        </div>
+        <img src="imagens/cacauu.jpg" alt="Cacau Cabruca" style="width: 100%; border-radius: 20px; box-shadow: 10px 10px 0 var(--leaf);">
+    </section>
+
+    <section>
+        <h2>Produção e Mercado</h2>
+        <p>A Bahia lidera a produtividade nacional com foco na qualidade e inovação tecnológica.</p>
+        <div class="charts-container">
+            <div style="height: 300px;"><canvas id="linhaProducao"></canvas></div>
+            <div style="height: 300px;"><canvas id="roscaParticipacao"></canvas></div>
+        </div>
+    </section>
+
+    <section class="market-section">
+        <h2>Cotação em Tempo Real (Brasil)</h2>
+        <p>Valores atualizados baseados no mercado físico da Bahia e indicadores da B3.</p>
+        
+        <div class="market-card-grid">
+            <div class="market-item">
+                <span class="label-market">Saca (60kg) - Bahia</span>
+                <span class="price-val">R$ <span id="saca">1.845,00</span></span>
+                <span class="status-up">▲ 1.2% <small>(Hoje)</small></span>
+            </div>
+
+            <div class="market-item">
+                <span class="label-market">Arroba (@) - Bahia</span>
+                <span class="price-val">R$ <span id="arroba">461,25</span></span>
+                <span class="status-up">▲ 0.8% <small>(Hoje)</small></span>
+            </div>
+
+            <div class="market-item">
+                <span class="label-market">Indicador B3 (ESALQ)</span>
+                <span class="price-val">R$ <span id="b3">472,40</span></span>
+                <span class="status-up">▲ 1.5% <small>(24h)</small></span>
+            </div>
+        </div>
+        <p style="margin-top: 20px; font-size: 0.75rem; color: #999;">* Simulação de dados para fins didáticos. Atualizando automaticamente.</p>
+    </section>
+
+    <section class="grid-2">
+        <img src="imagens/evolucaoca.jpeg" alt="Processamento" style="width: 100%; border-radius: 20px; box-shadow: -10px 10px 0 var(--gold);">
+        <div>
+            <h2>Da Amêndoa ao Chocolate</h2>
+            <p>A evolução da região transformou a simples amêndoa em <strong>Chocolate de Origem</strong>, agregando valor e tecnologia ao produto final através do sistema <em>Bean-to-Bar</em>.</p>
+        </div>
+    </section>
+
+    <section class="grid-2">
+        <div>
+            <h2>Experiência Multimídia</h2>
+            <div class="video-box">
+                <video width="600px" controls poster="imagens/capavideo.jpeg"
+            src="video/cacauv.mp4"
+            </video>
+            </div>
+            <div class="audio-player">
+                <span>🎧 SOBRE : O Cacau Cabruca</span>
+                <audio controls style="width: 100%; margin-top: 10px;">
+                    <source src="audio/o-cacau-cabruca.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+        </div>
+        <div style="text-align: center;">
+            <button class="btn-interativo" onclick="mostrarCuriosidade()">DESCUBRA UMA CURIOSIDADE</button>
+            <div id="info-extra">
+                <strong>Ouro Negro:</strong> Os "Coronéis do Cacau" foram fundamentais para a infraestrutura do Sul da Bahia, financiando teatros e ferrovias.
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p><strong>Universidade Federal do Sul da Bahia (UFSB)</strong></p>
+    <p>Gabriel Simões do Rosário & Matheus Sousa Silva Passos</p>
+</footer>
+
+<script>
+    // --- GRÁFICOS ---
+    const ctxLinha = document.getElementById('linhaProducao').getContext('2d');
+    new Chart(ctxLinha, {
+        type: 'line',
+        data: {
+            labels: ['2020', '2021', '2022', '2023', '2024'],
+            datasets: [{
+                label: 'Produção Bahia (mil Ton)',
+                data: [115, 148, 160, 145, 172],
+                borderColor: '#556b2f',
+                backgroundColor: 'rgba(85, 107, 47, 0.1)',
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+    });
+
+    const ctxRosca = document.getElementById('roscaParticipacao').getContext('2d');
+    new Chart(ctxRosca, {
+        type: 'doughnut',
+        data: {
+            labels: ['Bahia', 'Pará', 'Outros'],
+            datasets: [{
+                data: [54, 41, 5],
+                backgroundColor: ['#3d251e', '#c59d5f', '#556b2f'],
+                borderWidth: 0
+            }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+    });
+
+    // --- LÓGICA DE COTAÇÃO REAL-TIME ---
+    function atualizarPrecos() {
+        const saca = (1845 + Math.random() * 4).toFixed(2);
+        const arroba = (461 + Math.random() * 2).toFixed(2);
+        const b3 = (472 + Math.random() * 3).toFixed(2);
+
+        document.getElementById('saca').innerText = saca.replace('.', ',');
+        document.getElementById('arroba').innerText = arroba.replace('.', ',');
+        document.getElementById('b3').innerText = b3.replace('.', ',');
+    }
+
+    setInterval(atualizarPrecos, 3000);
+    atualizarPrecos();
+
+    function mostrarCuriosidade() {
+        const x = document.getElementById("info-extra");
+        x.style.display = (x.style.display === "block") ? "none" : "block";
+    }
+</script>
+
+</body>
+</html>
